@@ -1,4 +1,5 @@
 import { useForm } from 'react-hook-form'
+import { mostrarErroresServidor } from '../utils/erroresServidor.js'
 
 // Formulario compartido por login y registro
 function FormularioAuth({ textoBoton, alEnviar }) {
@@ -13,12 +14,7 @@ function FormularioAuth({ textoBoton, alEnviar }) {
     try {
       await alEnviar(datos)
     } catch (error) {
-      const respuesta = error.response?.data
-      // Errores por campo que devuelve el back en un 400
-      Object.entries(respuesta?.errors ?? {}).forEach(([campo, message]) => {
-        setError(campo, { message })
-      })
-      setError('root', { message: respuesta?.message ?? 'No se pudo conectar con el servidor' })
+      mostrarErroresServidor(error, setError)
     }
   }
 

@@ -1,0 +1,25 @@
+import { Link, useNavigate } from 'react-router'
+import FormularioPerfil from '../components/FormularioPerfil.jsx'
+import { usePerfiles } from '../hooks/usePerfiles.js'
+
+function NuevoPerfil() {
+  const { crearPerfil } = usePerfiles()
+  const navigate = useNavigate()
+
+  async function guardar(datos) {
+    await crearPerfil(datos)
+    navigate('/perfiles')
+  }
+
+  return (
+    <>
+      <h1 className="text-2xl font-bold">Nuevo perfil</h1>
+      <FormularioPerfil textoBoton="Crear perfil" alEnviar={guardar} />
+      <Link to="/perfiles" className="underline">
+        Cancelar
+      </Link>
+    </>
+  )
+}
+
+export default NuevoPerfil
