@@ -32,6 +32,9 @@ function AdministrarJuegos() {
       <Link to="/admin/juegos/nuevo" className="underline">
         Nuevo juego
       </Link>
+      <Link to="/admin/juegos/importar" className="underline">
+        Importar desde RAWG
+      </Link>
 
       {errorBorrado && <p role="alert" className="text-red-600">{errorBorrado}</p>}
       {cargando && <p>Cargando juegos...</p>}

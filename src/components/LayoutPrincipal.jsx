@@ -30,6 +30,12 @@ function LayoutPrincipal() {
         </button>
       </nav>
       <Outlet />
+      <footer className="border-t pt-2 text-sm">
+        Datos e imágenes de juegos:{' '}
+        <a href="https://rawg.io/" target="_blank" rel="noreferrer" className="underline">
+          RAWG
+        </a>
+      </footer>
     </>
   )
 }

@@ -9,7 +9,7 @@ export const GENEROS = [
   'Otro',
 ]
 
-export const PLATAFORMAS = ['PC', 'PlayStation', 'Xbox', 'Switch', 'Móvil']
+export const PLATAFORMAS = ['PC', 'PlayStation', 'Xbox', 'Switch', 'Móvil', 'Otra']
 
 export const CLASIFICACIONES = {
   everyone: 'E (todos)',

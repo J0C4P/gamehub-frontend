@@ -8,6 +8,7 @@ import Catalogo from '../pages/Catalogo.jsx'
 import DetalleJuego from '../pages/DetalleJuego.jsx'
 import EditarJuego from '../pages/EditarJuego.jsx'
 import EditarPerfil from '../pages/EditarPerfil.jsx'
+import ImportarJuegos from '../pages/ImportarJuegos.jsx'
 import Login from '../pages/Login.jsx'
 import NoEncontrada from '../pages/NoEncontrada.jsx'
 import NuevoJuego from '../pages/NuevoJuego.jsx'
@@ -44,6 +45,7 @@ function AppRouter() {
             <Route element={<RutaAdmin />}>
               <Route path="/admin/juegos" element={<AdministrarJuegos />} />
               <Route path="/admin/juegos/nuevo" element={<NuevoJuego />} />
+              <Route path="/admin/juegos/importar" element={<ImportarJuegos />} />
               <Route path="/admin/juegos/:gameId/editar" element={<EditarJuego />} />
             </Route>
           </Route>
