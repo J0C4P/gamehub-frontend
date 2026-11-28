@@ -16,10 +16,15 @@ export function usePeticion(pedir) {
 
   const listo = resultado !== null && resultado.pedir === pedir && resultado.intento === intento
 
+  function actualizarDatos(cambiar) {
+    setResultado((previo) => ({ ...previo, datos: cambiar(previo.datos) }))
+  }
+
   return {
     cargando: !listo,
     datos: listo ? resultado.datos : undefined,
     error: listo ? resultado.error : undefined,
     reintentar: () => setIntento((n) => n + 1),
+    actualizarDatos,
   }
 }

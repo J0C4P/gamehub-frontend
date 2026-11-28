@@ -12,6 +12,11 @@ function LayoutPrincipal() {
         <Link to="/" className="font-bold">
           Game Hub
         </Link>
+        {perfilActivo && (
+          <Link to="/biblioteca" className="underline">
+            Mi biblioteca
+          </Link>
+        )}
         {usuario.role === 'admin' && (
           <Link to="/admin/juegos" className="underline">
             Administrar juegos

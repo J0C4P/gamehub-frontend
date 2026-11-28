@@ -3,6 +3,7 @@ import LayoutPrincipal from '../components/LayoutPrincipal.jsx'
 import ProfileProvider from '../context/ProfileProvider.jsx'
 import AdministrarJuegos from '../pages/AdministrarJuegos.jsx'
 import AdministrarPerfiles from '../pages/AdministrarPerfiles.jsx'
+import Biblioteca from '../pages/Biblioteca.jsx'
 import Catalogo from '../pages/Catalogo.jsx'
 import DetalleJuego from '../pages/DetalleJuego.jsx'
 import EditarJuego from '../pages/EditarJuego.jsx'
@@ -37,6 +38,7 @@ function AppRouter() {
             <Route element={<RutaConPerfil />}>
               <Route path="/" element={<Catalogo />} />
               <Route path="/juegos/:gameId" element={<DetalleJuego />} />
+              <Route path="/biblioteca" element={<Biblioteca />} />
             </Route>
 
             <Route element={<RutaAdmin />}>

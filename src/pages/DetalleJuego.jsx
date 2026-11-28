@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { pedirJuego } from '../api/games.js'
+import BibliotecaJuego from '../components/BibliotecaJuego.jsx'
 import ErrorConReintento from '../components/ErrorConReintento.jsx'
 import { usePerfiles } from '../hooks/usePerfiles.js'
 import { usePeticion } from '../hooks/usePeticion.js'
@@ -11,14 +12,15 @@ function DetalleJuego() {
   const { gameId } = useParams()
   const { state } = useLocation()
   const { perfilActivo } = usePerfiles()
+  const volver = state?.volver ?? { pathname: '/' }
 
   const pedir = useCallback(() => pedirJuego(perfilActivo.id, gameId), [perfilActivo.id, gameId])
   const { cargando, datos: juego, error, reintentar } = usePeticion(pedir)
 
   return (
     <>
-      <Link to={{ pathname: '/', search: state?.busqueda }} className="underline">
-        Volver al catálogo
+      <Link to={volver} className="underline">
+        {volver.pathname === '/biblioteca' ? 'Volver a mi biblioteca' : 'Volver al catálogo'}
       </Link>
 
       {cargando && <p>Cargando juego...</p>}
@@ -27,6 +29,7 @@ function DetalleJuego() {
         <article className="flex flex-col gap-2">
           <h1 className="text-2xl font-bold">{juego.titulo}</h1>
           {juego.imagen && <img src={juego.imagen} alt="" className="w-full rounded object-cover" />}
+          <BibliotecaJuego key={juego.id} gameId={juego.id} />
           <dl className="grid grid-cols-[auto_1fr] gap-x-4">
             <dt className="font-bold">Género</dt>
             <dd>{juego.genero}</dd>

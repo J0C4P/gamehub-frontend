@@ -31,7 +31,7 @@ function Catalogo() {
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {juegos.map((juego) => (
             <li key={juego.id}>
-              <JuegoCard juego={juego} busqueda={consulta} />
+              <JuegoCard juego={juego} volver={{ pathname: '/', search: consulta }} />
             </li>
           ))}
         </ul>
