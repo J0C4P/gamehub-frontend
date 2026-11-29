@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router'
 import FormularioAuth from '../components/FormularioAuth.jsx'
+import TarjetaFormulario from '../components/TarjetaFormulario.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 
 function Login() {
@@ -7,16 +8,15 @@ function Login() {
   const { state } = useLocation()
 
   return (
-    <>
-      <h1 className="text-2xl font-bold">Iniciar sesión</h1>
+    <TarjetaFormulario titulo="Iniciar sesión">
       <FormularioAuth textoBoton="Entrar" alEnviar={iniciarSesion} />
       <p>
         ¿No tienes cuenta?{' '}
-        <Link to="/registro" state={state} className="underline">
+        <Link to="/registro" state={state} className="enlace">
           Regístrate
         </Link>
       </p>
-    </>
+    </TarjetaFormulario>
   )
 }
 

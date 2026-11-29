@@ -16,13 +16,13 @@ function EditarPerfil() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold">Editar perfil</h1>
+      <h1 className="titulo text-center">Editar perfil</h1>
       {perfil ? (
         <FormularioPerfil key={perfil.id} perfil={perfil} textoBoton="Guardar cambios" alEnviar={guardar} />
       ) : (
-        <p>Perfil no encontrado.</p>
+        <p className="vacio">Perfil no encontrado.</p>
       )}
-      <Link to="/perfiles/administrar" className="underline">
+      <Link to="/perfiles/administrar" className="enlace self-center">
         Volver
       </Link>
     </>

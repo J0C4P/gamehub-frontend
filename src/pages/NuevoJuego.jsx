@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router'
 import { pedirCrearJuego } from '../api/games.js'
+import Encabezado from '../components/Encabezado.jsx'
 import FormularioJuego from '../components/FormularioJuego.jsx'
 
 function NuevoJuego() {
@@ -12,11 +13,12 @@ function NuevoJuego() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold">Nuevo juego</h1>
+      <Encabezado titulo="Nuevo juego">
+        <Link to="/admin/juegos" className="boton">
+          Cancelar
+        </Link>
+      </Encabezado>
       <FormularioJuego textoBoton="Crear juego" alEnviar={guardar} />
-      <Link to="/admin/juegos" className="underline">
-        Cancelar
-      </Link>
     </>
   )
 }

@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form'
 import { Link, useSearchParams } from 'react-router'
 import { pedirBuscarExterno, pedirImportarJuego } from '../api/external.js'
 import Campo from '../components/Campo.jsx'
+import Encabezado from '../components/Encabezado.jsx'
 import ErrorConReintento from '../components/ErrorConReintento.jsx'
 import { usePeticion } from '../hooks/usePeticion.js'
 import { mensajeDeError } from '../utils/erroresServidor.js'
@@ -16,18 +17,22 @@ function BuscadorExterno({ valor, deshabilitado, alBuscar }) {
   } = useForm({ defaultValues: { q: valor } })
 
   return (
-    <form onSubmit={handleSubmit(({ q }) => alBuscar({ q: q.trim() }))} noValidate className="flex flex-col gap-2">
-      <Campo etiqueta="Título a buscar" error={errors.q}>
+    <form
+      onSubmit={handleSubmit(({ q }) => alBuscar({ q: q.trim() }))}
+      noValidate
+      className="panel flex flex-col gap-4 sm:flex-row sm:items-start"
+    >
+      <Campo etiqueta="Título a buscar" error={errors.q} className="flex-1">
         <input
           type="search"
-          className="rounded border bg-white p-2 dark:bg-slate-950"
+          className="campo"
           {...register('q', {
             validate: (texto) => texto.trim() !== '' || 'Escribe un título',
             maxLength: { value: 100, message: 'Máximo 100 caracteres' },
           })}
         />
       </Campo>
-      <button type="submit" disabled={deshabilitado} className="rounded border p-2 disabled:opacity-50">
+      <button type="submit" disabled={deshabilitado} className="boton boton-primario sm:mt-5">
         Buscar en RAWG
       </button>
     </form>
@@ -101,10 +106,11 @@ function ImportarJuegos() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold">Importar desde RAWG</h1>
-      <Link to="/admin/juegos" className="underline">
-        Volver a administrar juegos
-      </Link>
+      <Encabezado titulo="Importar desde RAWG">
+        <Link to="/admin/juegos" className="boton">
+          Volver a administrar juegos
+        </Link>
+      </Encabezado>
       <BuscadorExterno key={q} valor={q} deshabilitado={ocupado} alBuscar={buscar} />
 
       {pendientes.length > 0 && (
@@ -112,50 +118,61 @@ function ImportarJuegos() {
           type="button"
           disabled={ocupado}
           onClick={importarTodos}
-          className="rounded border p-2 disabled:opacity-50"
+          className="boton boton-primario self-start"
         >
           {progreso || `Importar todos (${pendientes.length})`}
         </button>
       )}
-      {resumen && <p role="status">{resumen}</p>}
-      {errorImportacion && <p role="alert" className="text-red-600">{errorImportacion}</p>}
-      {q && cargando && <p>Buscando en RAWG...</p>}
+      {resumen && <p role="status" className="panel font-mono text-sm font-semibold">{resumen}</p>}
+      {errorImportacion && <p role="alert" className="alerta">{errorImportacion}</p>}
+      {q && cargando && <p className="rotulo">Buscando en RAWG...</p>}
       {error && <ErrorConReintento mensaje={mensajeDeError(error)} alReintentar={reintentar} />}
-      {resultados?.length === 0 && <p>RAWG no encontró juegos.</p>}
+      {resultados?.length === 0 && <p className="vacio">RAWG no encontró juegos.</p>}
 
-      <ul className="flex flex-col gap-2">
-        {resultados?.map((resultado) => (
-          <li key={resultado.externalId} className="flex flex-wrap items-center gap-3 rounded border p-2">
-            {resultado.imagen && (
-              <img src={resultado.imagen} alt="" loading="lazy" className="aspect-video w-28 rounded object-cover" />
-            )}
-            <div className="flex-1">
-              <h2 className="font-bold">{resultado.titulo}</h2>
-              <p>
-                {resultado.anioSalida ?? 'Año desconocido'} · {resultado.genero} · {resultado.plataforma}
-              </p>
-              <p>{textoClasificacion(resultado.esrb)}</p>
-            </div>
-            {resultado.gameId ? (
-              <p>
-                En el catálogo ·{' '}
-                <Link to={`/admin/juegos/${resultado.gameId}/editar`} className="underline">
-                  Editar
-                </Link>
-              </p>
-            ) : (
-              <button
-                type="button"
-                disabled={ocupado}
-                onClick={() => importar(resultado.externalId)}
-                className="rounded border p-2 disabled:opacity-50"
-              >
-                {importando === resultado.externalId ? 'Importando...' : 'Importar'}
-              </button>
-            )}
-          </li>
-        ))}
-      </ul>
+      {resultados?.length > 0 && (
+        <ul className="tarjeta divide-y-2 divide-borde">
+          {resultados.map((resultado) => (
+            <li key={resultado.externalId} className="flex flex-wrap items-center gap-4 p-3">
+              {resultado.imagen ? (
+                <img
+                  src={resultado.imagen}
+                  alt=""
+                  loading="lazy"
+                  className="aspect-video w-full border-2 border-borde object-cover sm:w-36"
+                />
+              ) : (
+                <div className="rotulo flex aspect-video w-full items-center justify-center border-2 border-borde bg-panel sm:w-36">
+                  Sin imagen
+                </div>
+              )}
+              <div className="flex min-w-48 flex-1 flex-col items-start gap-1">
+                <h2 className="subtitulo">{resultado.titulo}</h2>
+                <p className="rotulo">
+                  {resultado.anioSalida ?? 'Año desconocido'} · {resultado.genero} · {resultado.plataforma}
+                </p>
+                <p className="chip">{textoClasificacion(resultado.esrb)}</p>
+              </div>
+              {resultado.gameId ? (
+                <p className="rotulo flex items-center gap-3">
+                  En el catálogo
+                  <Link to={`/admin/juegos/${resultado.gameId}/editar`} className="boton boton-chico">
+                    Editar
+                  </Link>
+                </p>
+              ) : (
+                <button
+                  type="button"
+                  disabled={ocupado}
+                  onClick={() => importar(resultado.externalId)}
+                  className="boton boton-chico"
+                >
+                  {importando === resultado.externalId ? 'Importando...' : 'Importar'}
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
     </>
   )
 }

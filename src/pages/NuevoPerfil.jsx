@@ -13,9 +13,9 @@ function NuevoPerfil() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold">Nuevo perfil</h1>
+      <h1 className="titulo text-center">Nuevo perfil</h1>
       <FormularioPerfil textoBoton="Crear perfil" alEnviar={guardar} />
-      <Link to="/perfiles" className="underline">
+      <Link to="/perfiles" className="enlace self-center">
         Cancelar
       </Link>
     </>

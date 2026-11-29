@@ -7,7 +7,7 @@ function RutaPrivada() {
   const ubicacion = useLocation()
 
   // Sin esta espera, al recargar se redirigiría antes de recuperar la sesión
-  if (cargando) return <p>Cargando...</p>
+  if (cargando) return <p className="rotulo m-auto">Cargando...</p>
 
   if (!usuario) {
     return <Navigate to="/login" replace state={{ desde: ubicacion.pathname }} />

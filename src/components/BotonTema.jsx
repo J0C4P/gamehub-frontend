@@ -1,28 +1,21 @@
 import { useEffect, useState } from 'react'
-
-const CLAVE_TEMA = 'gamehub_tema'
-
-function temaInicial() {
-  const guardado = localStorage.getItem(CLAVE_TEMA)
-  if (guardado) return guardado
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
+import { aplicarTema, guardarTema, temaInicial } from '../utils/tema.js'
 
 function BotonTema() {
   const [tema, setTema] = useState(temaInicial)
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', tema === 'dark')
+    aplicarTema(tema)
   }, [tema])
 
   function cambiarTema() {
     const nuevo = tema === 'dark' ? 'light' : 'dark'
-    localStorage.setItem(CLAVE_TEMA, nuevo)
+    guardarTema(nuevo)
     setTema(nuevo)
   }
 
   return (
-    <button type="button" onClick={cambiarTema} className="self-end rounded border p-2">
+    <button type="button" onClick={cambiarTema} className="boton boton-chico">
       {tema === 'dark' ? 'Tema claro' : 'Tema oscuro'}
     </button>
   )

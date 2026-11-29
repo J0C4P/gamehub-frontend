@@ -9,8 +9,6 @@ import {
 } from '../utils/juegos.js'
 import Campo from './Campo.jsx'
 
-const claseCampo = 'rounded border bg-white p-2 dark:bg-slate-950'
-
 const conValorActual = (opciones, actual) =>
   !actual || opciones.includes(actual) ? opciones : [...opciones, actual]
 
@@ -56,10 +54,10 @@ function FormularioJuego({ juego, textoBoton, alEnviar }) {
   }
 
   return (
-    <form onSubmit={handleSubmit(enviar)} noValidate className="flex flex-col gap-3">
-      <Campo etiqueta="Título" error={errors.titulo}>
+    <form onSubmit={handleSubmit(enviar)} noValidate className="panel mx-auto grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2">
+      <Campo etiqueta="Título" error={errors.titulo} className="sm:col-span-2">
         <input
-          className={claseCampo}
+          className="campo"
           {...register('titulo', {
             validate: (valor) => valor.trim().length >= 2 || 'Mínimo 2 caracteres',
             maxLength: { value: 100, message: 'Máximo 100 caracteres' },
@@ -67,7 +65,7 @@ function FormularioJuego({ juego, textoBoton, alEnviar }) {
         />
       </Campo>
       <Campo etiqueta="Género" error={errors.genero}>
-        <select className={claseCampo} {...register('genero', { required: 'Elige un género' })}>
+        <select className="campo" {...register('genero', { required: 'Elige un género' })}>
           <option value="">Elegir...</option>
           {conValorActual(GENEROS, juego?.genero).map((genero) => (
             <option key={genero}>{genero}</option>
@@ -75,7 +73,7 @@ function FormularioJuego({ juego, textoBoton, alEnviar }) {
         </select>
       </Campo>
       <Campo etiqueta="Plataforma" error={errors.plataforma}>
-        <select className={claseCampo} {...register('plataforma', { required: 'Elige una plataforma' })}>
+        <select className="campo" {...register('plataforma', { required: 'Elige una plataforma' })}>
           <option value="">Elegir...</option>
           {conValorActual(PLATAFORMAS, juego?.plataforma).map((plataforma) => (
             <option key={plataforma}>{plataforma}</option>
@@ -84,14 +82,14 @@ function FormularioJuego({ juego, textoBoton, alEnviar }) {
       </Campo>
       <Campo etiqueta="Desarrollador" error={errors.desarrollador}>
         <input
-          className={claseCampo}
+          className="campo"
           {...register('desarrollador', { maxLength: { value: 100, message: 'Máximo 100 caracteres' } })}
         />
       </Campo>
       <Campo etiqueta="Año de salida" error={errors.anioSalida}>
         <input
           type="number"
-          className={claseCampo}
+          className="campo"
           {...register('anioSalida', {
             validate: (valor) =>
               valor === '' ||
@@ -104,16 +102,16 @@ function FormularioJuego({ juego, textoBoton, alEnviar }) {
         <input
           type="number"
           step="0.1"
-          className={claseCampo}
+          className="campo"
           {...register('puntuacion', {
             validate: (valor) => valor === '' || (valor >= 0 && valor <= 10) || 'Entre 0 y 10',
           })}
         />
       </Campo>
-      <Campo etiqueta="Imagen (dirección)" error={errors.imagen}>
+      <Campo etiqueta="Imagen (dirección)" error={errors.imagen} className="sm:col-span-2">
         <input
           type="url"
-          className={claseCampo}
+          className="campo"
           {...register('imagen', {
             validate: (valor) =>
               valor.trim() === '' ||
@@ -122,15 +120,15 @@ function FormularioJuego({ juego, textoBoton, alEnviar }) {
           })}
         />
       </Campo>
-      <Campo etiqueta="Descripción" error={errors.descripcion}>
+      <Campo etiqueta="Descripción" error={errors.descripcion} className="sm:col-span-2">
         <textarea
           rows="4"
-          className={claseCampo}
+          className="campo"
           {...register('descripcion', { maxLength: { value: 2000, message: 'Máximo 2000 caracteres' } })}
         />
       </Campo>
       <Campo etiqueta="Clasificación ESRB" error={errors.esrb}>
-        <select className={claseCampo} {...register('esrb')}>
+        <select className="campo" {...register('esrb')}>
           <option value="">Sin clasificar</option>
           {Object.entries(CLASIFICACIONES).map(([valor, texto]) => (
             <option key={valor} value={valor}>
@@ -139,20 +137,20 @@ function FormularioJuego({ juego, textoBoton, alEnviar }) {
           ))}
         </select>
       </Campo>
-      <label className="flex items-center gap-2">
+      <label className="rotulo flex items-center gap-2">
         <input type="checkbox" {...register('multiplayer')} />
         Multijugador
       </label>
       {multiplayer && (
-        <label className="flex items-center gap-2">
+        <label className="rotulo flex items-center gap-2">
           <input type="checkbox" {...register('servidoresActivos')} />
           Servidores activos
         </label>
       )}
 
-      {errors.root && <p role="alert" className="text-red-600">{errors.root.message}</p>}
+      {errors.root && <p role="alert" className="alerta sm:col-span-2">{errors.root.message}</p>}
 
-      <button type="submit" disabled={isSubmitting} className="rounded border p-2 disabled:opacity-50">
+      <button type="submit" disabled={isSubmitting} className="boton boton-primario sm:col-span-2">
         {isSubmitting ? 'Guardando...' : textoBoton}
       </button>
     </form>

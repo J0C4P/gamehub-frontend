@@ -8,6 +8,15 @@ import { usePeticion } from '../hooks/usePeticion.js'
 import { mensajeDeError } from '../utils/erroresServidor.js'
 import { textoClasificacion } from '../utils/juegos.js'
 
+function Dato({ nombre, valor }) {
+  return (
+    <div className="border border-borde bg-panel p-3">
+      <dt className="rotulo">{nombre}</dt>
+      <dd className="font-semibold break-words text-titulo">{valor}</dd>
+    </div>
+  )
+}
+
 function DetalleJuego() {
   const { gameId } = useParams()
   const { state } = useLocation()
@@ -19,40 +28,50 @@ function DetalleJuego() {
 
   return (
     <>
-      <Link to={volver} className="underline">
+      <Link to={volver} className="boton self-start">
+        <span aria-hidden="true">←</span>
         {volver.pathname === '/biblioteca' ? 'Volver a mi biblioteca' : 'Volver al catálogo'}
       </Link>
 
-      {cargando && <p>Cargando juego...</p>}
+      {cargando && <p className="rotulo">Cargando juego...</p>}
       {error && <ErrorConReintento mensaje={mensajeDeError(error)} alReintentar={reintentar} />}
       {juego && (
-        <article className="flex flex-col gap-2">
-          <h1 className="text-2xl font-bold">{juego.titulo}</h1>
-          {juego.imagen && <img src={juego.imagen} alt="" className="w-full rounded object-cover" />}
-          <BibliotecaJuego key={juego.id} gameId={juego.id} />
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4">
-            <dt className="font-bold">Género</dt>
-            <dd>{juego.genero}</dd>
-            <dt className="font-bold">Plataforma</dt>
-            <dd>{juego.plataforma}</dd>
-            <dt className="font-bold">Desarrollador</dt>
-            <dd>{juego.desarrollador || 'Sin datos'}</dd>
-            <dt className="font-bold">Año de salida</dt>
-            <dd>{juego.anioSalida ?? 'Sin datos'}</dd>
-            <dt className="font-bold">Puntuación</dt>
-            <dd>{juego.puntuacion ?? 'Sin datos'}</dd>
-            <dt className="font-bold">Clasificación</dt>
-            <dd>{textoClasificacion(juego.esrb)}</dd>
-            <dt className="font-bold">Multijugador</dt>
-            <dd>{juego.multiplayer ? 'Sí' : 'No'}</dd>
-            {juego.multiplayer && (
-              <>
-                <dt className="font-bold">Servidores activos</dt>
-                <dd>{juego.servidoresActivos ? 'Sí' : 'No'}</dd>
-              </>
+        <article className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[5fr_7fr]">
+          <div className="tarjeta">
+            <p className="barra">{textoClasificacion(juego.esrb)}</p>
+            {juego.imagen ? (
+              <img src={juego.imagen} alt="" className="aspect-video w-full object-cover lg:aspect-4/3" />
+            ) : (
+              <div className="rotulo flex aspect-video items-center justify-center bg-panel">Sin imagen</div>
             )}
-          </dl>
-          {juego.descripcion && <p className="whitespace-pre-line">{juego.descripcion}</p>}
+          </div>
+
+          <div className="tarjeta flex min-w-0 flex-col gap-5 p-4 sm:p-6">
+            <p className="flex flex-wrap gap-2">
+              <span className="chip">{juego.plataforma}</span>
+              <span className="chip chip-genero">{juego.genero}</span>
+            </p>
+            <h1 className="titulo">{juego.titulo}</h1>
+            <BibliotecaJuego key={juego.id} gameId={juego.id} />
+            <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <Dato nombre="Género" valor={juego.genero} />
+              <Dato nombre="Plataforma" valor={juego.plataforma} />
+              <Dato nombre="Desarrollador" valor={juego.desarrollador || 'Sin datos'} />
+              <Dato nombre="Año de salida" valor={juego.anioSalida ?? 'Sin datos'} />
+              <Dato nombre="Puntuación" valor={juego.puntuacion ?? 'Sin datos'} />
+              <Dato nombre="Clasificación" valor={textoClasificacion(juego.esrb)} />
+              <Dato nombre="Multijugador" valor={juego.multiplayer ? 'Sí' : 'No'} />
+              {juego.multiplayer && (
+                <Dato nombre="Servidores activos" valor={juego.servidoresActivos ? 'Sí' : 'No'} />
+              )}
+            </dl>
+            {juego.descripcion && (
+              <section className="flex flex-col gap-2 border-t-2 border-borde pt-4">
+                <h2 className="subtitulo">Descripción</h2>
+                <p className="leading-relaxed whitespace-pre-line text-suave">{juego.descripcion}</p>
+              </section>
+            )}
+          </div>
         </article>
       )}
     </>

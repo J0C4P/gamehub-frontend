@@ -1,6 +1,7 @@
 import { useForm } from 'react-hook-form'
 import { mostrarErroresServidor } from '../utils/erroresServidor.js'
 import { TIPOS_PERFIL } from '../utils/perfiles.js'
+import Campo from './Campo.jsx'
 
 // Formulario compartido para crear y editar un perfil
 function FormularioPerfil({ perfil, textoBoton, alEnviar }) {
@@ -26,26 +27,20 @@ function FormularioPerfil({ perfil, textoBoton, alEnviar }) {
   }
 
   return (
-    <form onSubmit={handleSubmit(enviar)} noValidate className="flex flex-col gap-3">
-      <label className="flex flex-col gap-1">
-        Nombre
+    <form onSubmit={handleSubmit(enviar)} noValidate className="panel flex flex-col gap-4">
+      <Campo etiqueta="Nombre" error={errors.nombre}>
         <input
           type="text"
-          className="rounded border p-2"
+          className="campo"
           {...register('nombre', {
             validate: (valor) => valor.trim() !== '' || 'El nombre es obligatorio',
             maxLength: { value: 30, message: 'Máximo 30 caracteres' },
           })}
         />
-      </label>
-      {errors.nombre && <p className="text-red-600">{errors.nombre.message}</p>}
+      </Campo>
 
-      <label className="flex flex-col gap-1">
-        Tipo de perfil
-        <select
-          className="rounded border bg-white p-2 dark:bg-slate-950"
-          {...register('tipo', { required: 'Elige un tipo de perfil' })}
-        >
+      <Campo etiqueta="Tipo de perfil" error={errors.tipo}>
+        <select className="campo" {...register('tipo', { required: 'Elige un tipo de perfil' })}>
           <option value="">Elegir...</option>
           {Object.entries(TIPOS_PERFIL).map(([valor, texto]) => (
             <option key={valor} value={valor}>
@@ -53,14 +48,12 @@ function FormularioPerfil({ perfil, textoBoton, alEnviar }) {
             </option>
           ))}
         </select>
-      </label>
-      {errors.tipo && <p className="text-red-600">{errors.tipo.message}</p>}
+      </Campo>
 
-      <label className="flex flex-col gap-1">
-        Avatar (opcional, dirección de una imagen)
+      <Campo etiqueta="Avatar (opcional, dirección de una imagen)" error={errors.avatar}>
         <input
           type="url"
-          className="rounded border p-2"
+          className="campo"
           {...register('avatar', {
             validate: (valor) =>
               valor.trim() === '' ||
@@ -68,12 +61,11 @@ function FormularioPerfil({ perfil, textoBoton, alEnviar }) {
               'Debe empezar con http:// o https://',
           })}
         />
-      </label>
-      {errors.avatar && <p className="text-red-600">{errors.avatar.message}</p>}
+      </Campo>
 
-      {errors.root && <p role="alert" className="text-red-600">{errors.root.message}</p>}
+      {errors.root && <p role="alert" className="alerta">{errors.root.message}</p>}
 
-      <button type="submit" disabled={isSubmitting} className="rounded border p-2 disabled:opacity-50">
+      <button type="submit" disabled={isSubmitting} className="boton boton-primario">
         {isSubmitting ? 'Guardando...' : textoBoton}
       </button>
     </form>

@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from 'react-router'
 import ControlesEntrada from '../components/ControlesEntrada.jsx'
+import Encabezado from '../components/Encabezado.jsx'
 import ErrorConReintento from '../components/ErrorConReintento.jsx'
 import JuegoCard from '../components/JuegoCard.jsx'
 import { useBiblioteca } from '../hooks/useBiblioteca.js'
@@ -17,39 +18,40 @@ function Biblioteca() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold">Mi biblioteca</h1>
-      <label className="flex items-center gap-2">
-        Mostrar
-        <select
-          value={filtro}
-          onChange={(e) => setParametros(e.target.value ? { estado: e.target.value } : {})}
-          className="rounded border bg-white p-2 dark:bg-slate-950"
-        >
-          <option value="">Todos</option>
-          {Object.entries(ESTADOS).map(([valor, texto]) => (
-            <option key={valor} value={valor}>
-              {texto}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Encabezado titulo="Mi biblioteca" detalle={entradas && `Juegos guardados: ${entradas.length}`}>
+        <label className="flex items-center gap-3">
+          <span className="rotulo">Mostrar</span>
+          <select
+            value={filtro}
+            onChange={(e) => setParametros(e.target.value ? { estado: e.target.value } : {})}
+            className="campo"
+          >
+            <option value="">Todos</option>
+            {Object.entries(ESTADOS).map(([valor, texto]) => (
+              <option key={valor} value={valor}>
+                {texto}
+              </option>
+            ))}
+          </select>
+        </label>
+      </Encabezado>
 
-      {errorCambio && <p role="alert" className="text-red-600">{errorCambio}</p>}
-      {cargando && <p>Cargando biblioteca...</p>}
+      {errorCambio && <p role="alert" className="alerta">{errorCambio}</p>}
+      {cargando && <p className="rotulo">Cargando biblioteca...</p>}
       {error && <ErrorConReintento mensaje={mensajeDeError(error)} alReintentar={reintentar} />}
       {entradas?.length === 0 && (
-        <p>
+        <p className="vacio">
           Tu biblioteca está vacía.{' '}
-          <Link to="/" className="underline">
+          <Link to="/" className="enlace">
             Ver el catálogo
           </Link>
         </p>
       )}
-      {entradas?.length > 0 && visibles.length === 0 && <p>No hay juegos con ese estado.</p>}
+      {entradas?.length > 0 && visibles.length === 0 && <p className="vacio">No hay juegos con ese estado.</p>}
       {visibles?.length > 0 && (
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {visibles.map((entrada) => (
-            <li key={entrada.id} className="flex flex-col gap-2">
+            <li key={entrada.id} className="flex flex-col gap-3">
               <div className="flex-1">
                 <JuegoCard juego={entrada.juego} volver={volver} />
               </div>

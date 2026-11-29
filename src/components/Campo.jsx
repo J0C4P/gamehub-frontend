@@ -1,11 +1,11 @@
-function Campo({ etiqueta, error, children }) {
+function Campo({ etiqueta, error, className = '', children }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className={`flex min-w-0 flex-col gap-1 ${className}`}>
       <label className="flex flex-col gap-1">
-        {etiqueta}
+        <span className="rotulo">{etiqueta}</span>
         {children}
       </label>
-      {error && <p className="text-red-600">{error.message}</p>}
+      {error && <p className="error">{error.message}</p>}
     </div>
   )
 }

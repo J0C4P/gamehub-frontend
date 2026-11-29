@@ -7,14 +7,14 @@ function BibliotecaJuego({ gameId }) {
   const { cargando, entradas, error, reintentar, guardando, errorCambio, agregar, cambiarEstado, quitar } =
     useBiblioteca()
 
-  if (cargando) return <p>Cargando biblioteca...</p>
+  if (cargando) return <p className="rotulo">Cargando biblioteca...</p>
   if (error) return <ErrorConReintento mensaje={mensajeDeError(error)} alReintentar={reintentar} />
 
   const entrada = entradas.find(({ juego }) => juego.id === gameId)
 
   return (
     <>
-      {errorCambio && <p role="alert" className="text-red-600">{errorCambio}</p>}
+      {errorCambio && <p role="alert" className="alerta">{errorCambio}</p>}
       {entrada ? (
         <ControlesEntrada
           entrada={entrada}
@@ -27,7 +27,7 @@ function BibliotecaJuego({ gameId }) {
           type="button"
           disabled={guardando}
           onClick={() => agregar(gameId)}
-          className="self-start rounded border p-2"
+          className="boton boton-primario self-start"
         >
           Agregar a mi biblioteca
         </button>

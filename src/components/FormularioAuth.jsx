@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form'
 import { mostrarErroresServidor } from '../utils/erroresServidor.js'
+import Campo from './Campo.jsx'
 
 // Formulario compartido por login y registro
 function FormularioAuth({ textoBoton, alEnviar }) {
@@ -19,38 +20,34 @@ function FormularioAuth({ textoBoton, alEnviar }) {
   }
 
   return (
-    <form onSubmit={handleSubmit(enviar)} noValidate className="flex flex-col gap-3">
-      <label className="flex flex-col gap-1">
-        Email
+    <form onSubmit={handleSubmit(enviar)} noValidate className="flex flex-col gap-4">
+      <Campo etiqueta="Email" error={errors.email}>
         <input
           type="email"
           autoComplete="email"
-          className="rounded border p-2"
+          className="campo"
           {...register('email', {
             required: 'El email es obligatorio',
             pattern: { value: /^\s*[^\s@]+@[^\s@]+\.[^\s@]+\s*$/, message: 'Ingresa un email válido' },
           })}
         />
-      </label>
-      {errors.email && <p className="text-red-600">{errors.email.message}</p>}
+      </Campo>
 
-      <label className="flex flex-col gap-1">
-        Contraseña
+      <Campo etiqueta="Contraseña" error={errors.password}>
         <input
           type="password"
-          className="rounded border p-2"
+          className="campo"
           {...register('password', {
             required: 'La contraseña es obligatoria',
             minLength: { value: 8, message: 'Mínimo 8 caracteres' },
             maxLength: { value: 72, message: 'Máximo 72 caracteres' },
           })}
         />
-      </label>
-      {errors.password && <p className="text-red-600">{errors.password.message}</p>}
+      </Campo>
 
-      {errors.root && <p role="alert" className="text-red-600">{errors.root.message}</p>}
+      {errors.root && <p role="alert" className="alerta">{errors.root.message}</p>}
 
-      <button type="submit" disabled={isSubmitting} className="rounded border p-2 disabled:opacity-50">
+      <button type="submit" disabled={isSubmitting} className="boton boton-primario">
         {isSubmitting ? 'Enviando...' : textoBoton}
       </button>
     </form>

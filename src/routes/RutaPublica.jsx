@@ -6,7 +6,7 @@ function RutaPublica() {
   const { usuario, cargando } = useAuth()
   const ubicacion = useLocation()
 
-  if (cargando) return <p>Cargando...</p>
+  if (cargando) return <p className="rotulo m-auto">Cargando...</p>
 
   // Al iniciar sesión se vuelve a dibujar y redirige a donde se quería ir
   if (usuario) return <Navigate to={ubicacion.state?.desde ?? '/'} replace />

@@ -56,7 +56,7 @@ function ProfileProvider() {
     setPerfiles((lista) => lista.filter((perfil) => perfil.id !== id))
   }
 
-  if (cargando) return <p>Cargando perfiles...</p>
+  if (cargando) return <p className="rotulo m-auto">Cargando perfiles...</p>
 
   if (error) return <ErrorConReintento mensaje={error} alReintentar={reintentar} />
 

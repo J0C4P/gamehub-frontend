@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import AvatarPerfil from '../components/AvatarPerfil.jsx'
+import ConfirmarBorrado from '../components/ConfirmarBorrado.jsx'
 import { usePerfiles } from '../hooks/usePerfiles.js'
 import { MAX_PERFILES, TIPOS_PERFIL } from '../utils/perfiles.js'
 
@@ -26,54 +27,49 @@ function AdministrarPerfiles() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold">Administrar perfiles</h1>
-      {error && <p role="alert" className="text-red-600">{error}</p>}
+      <h1 className="titulo text-center">Administrar perfiles</h1>
+      {error && <p role="alert" className="alerta">{error}</p>}
 
-      <ul className="flex flex-col gap-2">
+      <ul className="flex flex-col gap-4">
         {perfiles.map((perfil) => (
-          <li key={perfil.id} className="flex flex-col gap-2 rounded border p-2">
-            <div className="flex items-center gap-3">
-              <AvatarPerfil perfil={perfil} />
-              <span className="flex-1">
-                {perfil.nombre} ({TIPOS_PERFIL[perfil.tipo]})
-              </span>
-              <Link to={`/perfiles/${perfil.id}/editar`} className="underline">
-                Editar
-              </Link>
-              <button type="button" onClick={() => setPorBorrar(perfil.id)} className="underline">
-                Borrar
-              </button>
+          <li key={perfil.id} className="tarjeta flex flex-col gap-3 p-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <AvatarPerfil perfil={perfil} className="size-12 text-xl" />
+              <div className="flex min-w-40 flex-1 flex-col items-start gap-1">
+                <span className="subtitulo">{perfil.nombre}</span>
+                <span className="chip">{TIPOS_PERFIL[perfil.tipo]}</span>
+              </div>
+              <div className="flex gap-3">
+                <Link to={`/perfiles/${perfil.id}/editar`} className="boton boton-chico">
+                  Editar
+                </Link>
+                <button type="button" onClick={() => setPorBorrar(perfil.id)} className="boton boton-chico text-error">
+                  Borrar
+                </button>
+              </div>
             </div>
 
             {porBorrar === perfil.id && (
-              <div className="flex items-center gap-3">
-                <span className="flex-1">¿Borrar este perfil?</span>
-                <button
-                  type="button"
-                  disabled={borrando}
-                  onClick={() => confirmarBorrado(perfil.id)}
-                  className="rounded border px-2 text-red-600"
-                >
-                  Sí, borrar
-                </button>
-                <button type="button" onClick={() => setPorBorrar(null)} className="rounded border px-2">
-                  Cancelar
-                </button>
-              </div>
+              <ConfirmarBorrado
+                pregunta="¿Borrar este perfil?"
+                ocupado={borrando}
+                alConfirmar={() => confirmarBorrado(perfil.id)}
+                alCancelar={() => setPorBorrar(null)}
+              />
             )}
           </li>
         ))}
       </ul>
 
       {perfiles.length < MAX_PERFILES ? (
-        <Link to="/perfiles/nuevo" className="underline">
+        <Link to="/perfiles/nuevo" className="boton boton-primario self-center">
           Nuevo perfil
         </Link>
       ) : (
-        <p>Llegaste al máximo de {MAX_PERFILES} perfiles.</p>
+        <p className="rotulo text-center">Llegaste al máximo de {MAX_PERFILES} perfiles.</p>
       )}
 
-      <Link to="/perfiles" className="underline">
+      <Link to="/perfiles" className="enlace self-center">
         Volver al selector
       </Link>
     </>

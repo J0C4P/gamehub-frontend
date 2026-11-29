@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 import { useSearchParams } from 'react-router'
 import { pedirCatalogo } from '../api/games.js'
+import Encabezado from '../components/Encabezado.jsx'
 import ErrorConReintento from '../components/ErrorConReintento.jsx'
 import FiltrosCatalogo from '../components/FiltrosCatalogo.jsx'
 import JuegoCard from '../components/JuegoCard.jsx'
@@ -21,14 +22,14 @@ function Catalogo() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold">Catálogo</h1>
+      <Encabezado titulo="Catálogo" detalle={juegos && `Juegos disponibles: ${juegos.length}`} />
       <FiltrosCatalogo key={consulta} valores={Object.fromEntries(parametros)} alBuscar={setParametros} />
 
-      {cargando && <p>Cargando juegos...</p>}
+      {cargando && <p className="rotulo">Cargando juegos...</p>}
       {error && <ErrorConReintento mensaje={mensajeDeError(error)} alReintentar={reintentar} />}
-      {juegos?.length === 0 && <p>No hay juegos para mostrar.</p>}
+      {juegos?.length === 0 && <p className="vacio">No hay juegos para mostrar.</p>}
       {juegos?.length > 0 && (
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {juegos.map((juego) => (
             <li key={juego.id}>
               <JuegoCard juego={juego} volver={{ pathname: '/', search: consulta }} />

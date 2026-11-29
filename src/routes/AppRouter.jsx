@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router'
+import LayoutCentrado from '../components/LayoutCentrado.jsx'
 import LayoutPrincipal from '../components/LayoutPrincipal.jsx'
 import ProfileProvider from '../context/ProfileProvider.jsx'
 import AdministrarJuegos from '../pages/AdministrarJuegos.jsx'
@@ -24,16 +25,20 @@ function AppRouter() {
   return (
     <Routes>
       <Route element={<RutaPublica />}>
-        <Route path="/login" element={<Login />} />
-        <Route path="/registro" element={<Registro />} />
+        <Route element={<LayoutCentrado />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<Registro />} />
+        </Route>
       </Route>
 
       <Route element={<RutaPrivada />}>
         <Route element={<ProfileProvider />}>
-          <Route path="/perfiles" element={<SelectorPerfiles />} />
-          <Route path="/perfiles/administrar" element={<AdministrarPerfiles />} />
-          <Route path="/perfiles/nuevo" element={<NuevoPerfil />} />
-          <Route path="/perfiles/:profileId/editar" element={<EditarPerfil />} />
+          <Route element={<LayoutCentrado />}>
+            <Route path="/perfiles" element={<SelectorPerfiles />} />
+            <Route path="/perfiles/administrar" element={<AdministrarPerfiles />} />
+            <Route path="/perfiles/nuevo" element={<NuevoPerfil />} />
+            <Route path="/perfiles/:profileId/editar" element={<EditarPerfil />} />
+          </Route>
 
           <Route element={<LayoutPrincipal />}>
             <Route element={<RutaConPerfil />}>
@@ -52,7 +57,9 @@ function AppRouter() {
         </Route>
       </Route>
 
-      <Route path="*" element={<NoEncontrada />} />
+      <Route element={<LayoutCentrado />}>
+        <Route path="*" element={<NoEncontrada />} />
+      </Route>
     </Routes>
   )
 }

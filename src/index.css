@@ -4,8 +4,194 @@
 
 :root {
   color-scheme: light;
+  --fondo: #fcf8ff;
+  --panel: #f5f2fb;
+  --tarjeta: #ffffff;
+  --control: #ffffff;
+  --realce: #e8ddff;
+  --texto: #1b1b21;
+  --suave: #494551;
+  --titulo: #0e002b;
+  --borde: #0e002b;
+  --sombra: #0e002b;
+  --acento: #6c28fe;
+  --acento-fuerte: #5300d5;
+  --destacado: #5300d5;
+  --barra: #0e002b;
+  --sobre-barra: #ffffff;
+  --etiqueta: #e8ddff;
+  --sobre-etiqueta: #25005a;
+  --genero: #dde1ff;
+  --sobre-genero: #001453;
+  --error: #ba1a1a;
+  --peligro: #ba1a1a;
 }
 
 :root.dark {
   color-scheme: dark;
+  --fondo: #12131d;
+  --panel: #1a1b25;
+  --tarjeta: #1a1b25;
+  --control: #0c0d17;
+  --realce: #33343f;
+  --texto: #e2e1f0;
+  --suave: #cbc3d7;
+  --titulo: #ffffff;
+  --borde: #494454;
+  --sombra: #05060d;
+  --acento: #7c3aed;
+  --acento-fuerte: #8b5cf6;
+  --destacado: #d0bcff;
+  --barra: #33343f;
+  --sobre-barra: #ffffff;
+  --etiqueta: #33343f;
+  --sobre-etiqueta: #d0bcff;
+  --genero: #2563eb;
+  --sobre-genero: #ffffff;
+  --error: #ffb4ab;
+  --peligro: #c81e1e;
+}
+
+@theme inline {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-fondo: var(--fondo);
+  --color-panel: var(--panel);
+  --color-tarjeta: var(--tarjeta);
+  --color-control: var(--control);
+  --color-realce: var(--realce);
+  --color-texto: var(--texto);
+  --color-suave: var(--suave);
+  --color-titulo: var(--titulo);
+  --color-borde: var(--borde);
+  --color-acento: var(--acento);
+  --color-acento-fuerte: var(--acento-fuerte);
+  --color-destacado: var(--destacado);
+  --color-barra: var(--barra);
+  --color-sobre-barra: var(--sobre-barra);
+  --color-etiqueta: var(--etiqueta);
+  --color-sobre-etiqueta: var(--sobre-etiqueta);
+  --color-genero: var(--genero);
+  --color-sobre-genero: var(--sobre-genero);
+  --color-error: var(--error);
+  --color-peligro: var(--peligro);
+
+  --shadow-dura-sm: 2px 2px 0 var(--sombra);
+  --shadow-dura: 4px 4px 0 var(--sombra);
+  --shadow-dura-lg: 6px 6px 0 var(--sombra);
+  --shadow-foco: 3px 3px 0 var(--acento);
+}
+
+@layer base {
+  body {
+    @apply bg-fondo font-sans text-texto antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input[type="checkbox"] {
+    @apply size-5 accent-acento;
+  }
+}
+
+@layer components {
+  .titulo {
+    @apply text-3xl leading-tight font-bold tracking-tight break-words text-titulo uppercase sm:text-5xl;
+  }
+
+  .subtitulo {
+    @apply text-lg leading-tight font-bold tracking-tight break-words text-titulo uppercase;
+  }
+
+  .rotulo {
+    @apply font-mono text-xs font-semibold tracking-wider text-suave uppercase;
+  }
+
+  .panel {
+    @apply border-2 border-borde bg-panel p-4 shadow-dura;
+  }
+
+  .tarjeta {
+    @apply border-2 border-borde bg-tarjeta shadow-dura;
+  }
+
+  .barra {
+    @apply border-b-2 border-borde bg-barra px-3 py-1.5 font-mono text-xs font-semibold tracking-wider text-sobre-barra uppercase;
+  }
+
+  .boton {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-borde bg-control px-4 py-2 text-center font-mono text-sm font-semibold tracking-wide text-titulo uppercase shadow-dura transition;
+  }
+
+  .boton:hover {
+    @apply bg-realce;
+  }
+
+  .boton:active {
+    @apply translate-x-1 translate-y-1 shadow-none;
+  }
+
+  .boton:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .boton-primario {
+    @apply bg-acento text-white;
+  }
+
+  .boton-primario:hover {
+    @apply bg-acento-fuerte;
+  }
+
+  .boton-peligro {
+    @apply bg-peligro text-white;
+  }
+
+  .boton-peligro:hover {
+    @apply bg-peligro brightness-110;
+  }
+
+  .boton-chico {
+    @apply px-2 py-1 text-xs tracking-normal shadow-dura-sm sm:px-3;
+  }
+
+  .enlace {
+    @apply font-semibold text-destacado underline decoration-2 underline-offset-4 hover:text-titulo;
+  }
+
+  .campo {
+    @apply w-full min-w-0 border-2 border-borde bg-control px-3 py-2 font-mono text-sm text-texto;
+  }
+
+  .campo:focus {
+    @apply border-acento shadow-foco outline-none;
+  }
+
+  .chip {
+    @apply inline-block border border-borde bg-etiqueta px-2 py-0.5 font-mono text-xs font-semibold tracking-wide text-sobre-etiqueta uppercase;
+  }
+
+  .chip-genero {
+    @apply bg-genero text-sobre-genero;
+  }
+
+  .error {
+    @apply font-mono text-sm font-semibold text-error;
+  }
+
+  .alerta {
+    @apply border-2 border-error bg-panel p-3 font-mono text-sm font-semibold text-error;
+  }
+
+  .vacio {
+    @apply border-2 border-dashed border-acento bg-panel p-8 text-center;
+  }
 }
