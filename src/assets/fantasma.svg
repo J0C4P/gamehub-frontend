@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 15" width="150" height="150" shape-rendering="crispEdges">
+  <!-- Sombra dura -->
+  <path fill="#0e002b" transform="translate(1 1)" d="M5 0h4v1h2v1h1v1h1v2h1v9h-1v-1h-1v-1h-1v1h-1v1H8v-2H6v2H4v-1H3v-1H2v1H1v1H0V5h1V3h1V2h1V1h2z"/>
+  <!-- Cuerpo -->
+  <path fill="#7c3aed" d="M5 0h4v1h2v1h1v1h1v2h1v9h-1v-1h-1v-1h-1v1h-1v1H8v-2H6v2H4v-1H3v-1H2v1H1v1H0V5h1V3h1V2h1V1h2z"/>
+  <!-- Ojos -->
+  <path fill="#ffffff" d="M3 3h2v1h1v3H5v1H3V7H2V4h1zM9 3h2v1h1v3h-1v1H9V7H8V4h1z"/>
+  <path fill="#0e002b" d="M4 5h2v2H4zM10 5h2v2h-2z"/>
+</svg>

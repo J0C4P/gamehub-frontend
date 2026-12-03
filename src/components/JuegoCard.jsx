@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { textoClasificacion } from '../utils/juegos.js'
+import SinImagen from './SinImagen.jsx'
 
 function JuegoCard({ juego, volver }) {
   return (
@@ -9,7 +10,7 @@ function JuegoCard({ juego, volver }) {
         {juego.imagen ? (
           <img src={juego.imagen} alt="" loading="lazy" className="aspect-video w-full object-cover" />
         ) : (
-          <div className="rotulo flex aspect-video items-center justify-center bg-panel">Sin imagen</div>
+          <SinImagen />
         )}
         <p className="absolute top-2 right-2 border-2 border-white bg-acento px-2 py-0.5 font-mono text-sm font-bold text-white shadow-dura-sm">
           {juego.puntuacion === null || juego.puntuacion === undefined ? 'S/P' : `${juego.puntuacion} / 10`}
