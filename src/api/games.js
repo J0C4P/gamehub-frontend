@@ -5,6 +5,11 @@ export async function pedirCatalogo(profileId, filtros) {
   return data
 }
 
+export async function pedirDesarrolladores(profileId) {
+  const { data } = await api.get(`/profiles/${profileId}/developers`)
+  return data
+}
+
 export async function pedirJuego(profileId, gameId) {
   const { data } = await api.get(`/profiles/${profileId}/games/${gameId}`)
   return data

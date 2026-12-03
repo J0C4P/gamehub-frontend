@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { useSearchParams } from 'react-router'
-import { pedirCatalogo } from '../api/games.js'
+import { pedirCatalogo, pedirDesarrolladores } from '../api/games.js'
 import Encabezado from '../components/Encabezado.jsx'
 import ErrorConReintento from '../components/ErrorConReintento.jsx'
 import FiltrosCatalogo from '../components/FiltrosCatalogo.jsx'
@@ -19,11 +19,18 @@ function Catalogo() {
     [perfilActivo.id, consulta],
   )
   const { cargando, datos: juegos, error, reintentar } = usePeticion(pedir)
+  const pedirNombres = useCallback(() => pedirDesarrolladores(perfilActivo.id), [perfilActivo.id])
+  const { datos: desarrolladores } = usePeticion(pedirNombres)
 
   return (
     <>
       <Encabezado titulo="Catálogo" detalle={juegos && `Juegos disponibles: ${juegos.length}`} />
-      <FiltrosCatalogo key={consulta} valores={Object.fromEntries(parametros)} alBuscar={setParametros} />
+      <FiltrosCatalogo
+        key={consulta}
+        valores={Object.fromEntries(parametros)}
+        desarrolladores={desarrolladores}
+        alBuscar={setParametros}
+      />
 
       {cargando && <p className="rotulo">Cargando juegos...</p>}
       {error && <ErrorConReintento mensaje={mensajeDeError(error)} alReintentar={reintentar} />}

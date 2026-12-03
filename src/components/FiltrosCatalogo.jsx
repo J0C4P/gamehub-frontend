@@ -7,6 +7,7 @@ const SIN_FILTROS = {
   q: '',
   genero: '',
   plataforma: '',
+  desarrollador: '',
   anioMin: '',
   anioMax: '',
   puntuacionMin: '',
@@ -20,7 +21,8 @@ const enRango = (minimo, maximo) => (valor) =>
   (Number(valor) >= minimo && Number(valor) <= maximo) ||
   `Entre ${minimo} y ${maximo}`
 
-function FiltrosCatalogo({ valores, alBuscar }) {
+function FiltrosCatalogo({ valores, desarrolladores = [], alBuscar }) {
+  const opciones = [...new Set([...desarrolladores, valores.desarrollador].filter(Boolean))]
   const [abiertos, setAbiertos] = useState(false)
   const {
     register,
@@ -69,6 +71,14 @@ function FiltrosCatalogo({ valores, alBuscar }) {
             ))}
           </select>
         </Campo>
+        <Campo etiqueta="Desarrollador">
+          <select className="campo" {...register('desarrollador')}>
+            <option value="">Todos</option>
+            {opciones.map((nombre) => (
+              <option key={nombre}>{nombre}</option>
+            ))}
+          </select>
+        </Campo>
         <Campo etiqueta="Año desde" error={errors.anioMin}>
           <input
             type="number"
@@ -113,11 +123,11 @@ function FiltrosCatalogo({ valores, alBuscar }) {
             <option value="desc">Descendente</option>
           </select>
         </Campo>
-        <div className="col-span-2 flex flex-wrap items-end justify-end gap-3">
-          <button type="submit" className="boton boton-primario flex-1 lg:flex-none">
+        <div className="col-span-2 flex flex-wrap items-end justify-end gap-3 lg:col-span-1">
+          <button type="submit" className="boton boton-primario flex-1">
             Buscar
           </button>
-          <button type="button" onClick={() => alBuscar({})} className="boton flex-1 lg:flex-none">
+          <button type="button" onClick={() => alBuscar({})} className="boton flex-1">
             Limpiar
           </button>
         </div>
