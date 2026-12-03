@@ -14,7 +14,8 @@ API publicada: https://gamehub-backend-nmn1.onrender.com/api/health (en el plan 
 
 - Registro e inicio de sesión con token JWT.
 - Selector y administración de perfiles: infantil, adolescente o adulto.
-- Catálogo con filtros y orden, guardados en la dirección de la página.
+- Catálogo con filtros y orden, guardados en la dirección de la página; en pantallas grandes, en un panel lateral.
+- Agregar juegos a la biblioteca desde el catálogo.
 - Detalle de cada juego.
 - Reseñas por perfil con puntuación, horas jugadas y comentario; el administrador puede borrarlas.
 - Filtro del catálogo por desarrollador.
@@ -23,6 +24,7 @@ API publicada: https://gamehub-backend-nmn1.onrender.com/api/health (en el plan 
 - Panel de administración para crear, editar, borrar e importar juegos desde RAWG.
 - Tema claro y oscuro.
 - Diseño responsive.
+- Imagen propia para los juegos sin portada y página de dirección no encontrada.
 
 ## Tecnologías
 
@@ -115,6 +117,8 @@ Cualquier otra dirección muestra la pantalla de página no encontrada.
 - `src/pages`: una pantalla por archivo.
 - `src/components`: piezas reutilizables y los dos marcos de página.
 - `src/utils`: constantes, tema y manejo de errores.
+- `src/assets`: imágenes de la aplicación.
+- `public`: la redirección que usa Netlify para que las rutas funcionen al recargar.
 - `src/index.css`: colores de ambos temas y clases de estilo comunes.
 
 ## Sesión y seguridad
