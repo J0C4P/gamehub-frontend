@@ -58,12 +58,18 @@ function LayoutPrincipal() {
       </main>
 
       <footer className="border-t-2 border-borde bg-panel">
-        <p className="rotulo mx-auto max-w-7xl px-4 py-5 lg:px-8">
-          Datos e imágenes de juegos:{' '}
-          <a href="https://rawg.io/" target="_blank" rel="noreferrer" className="enlace">
-            RAWG
-          </a>
-        </p>
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-6 text-center md:flex-row md:justify-between md:text-left lg:px-8">
+          <Logo />
+          <div className="flex flex-col gap-2 md:items-end md:text-right">
+            <p className="rotulo">Proyecto Final · Hecho con React por José Capdevila</p>
+            <p className="rotulo">
+              Datos e imágenes de juegos:{' '}
+              <a href="https://rawg.io/" target="_blank" rel="noreferrer" className="enlace">
+                RAWG
+              </a>
+            </p>
+          </div>
+        </div>
       </footer>
     </>
   )
