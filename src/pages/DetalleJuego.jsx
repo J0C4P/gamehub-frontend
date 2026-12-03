@@ -3,6 +3,8 @@ import { Link, useLocation, useParams } from 'react-router'
 import { pedirJuego } from '../api/games.js'
 import BibliotecaJuego from '../components/BibliotecaJuego.jsx'
 import ErrorConReintento from '../components/ErrorConReintento.jsx'
+import ResenasJuego from '../components/ResenasJuego.jsx'
+import SinImagen from '../components/SinImagen.jsx'
 import { usePerfiles } from '../hooks/usePerfiles.js'
 import { usePeticion } from '../hooks/usePeticion.js'
 import { mensajeDeError } from '../utils/erroresServidor.js'
@@ -42,7 +44,7 @@ function DetalleJuego() {
             {juego.imagen ? (
               <img src={juego.imagen} alt="" className="aspect-video w-full object-cover lg:aspect-4/3" />
             ) : (
-              <div className="rotulo flex aspect-video items-center justify-center bg-panel">Sin imagen</div>
+              <SinImagen tamano="size-24" className="lg:aspect-4/3" />
             )}
           </div>
 
@@ -58,7 +60,7 @@ function DetalleJuego() {
               <Dato nombre="Plataforma" valor={juego.plataforma} />
               <Dato nombre="Desarrollador" valor={juego.desarrollador || 'Sin datos'} />
               <Dato nombre="Año de salida" valor={juego.anioSalida ?? 'Sin datos'} />
-              <Dato nombre="Puntuación" valor={juego.puntuacion ?? 'Sin datos'} />
+              <Dato nombre="Puntuación general" valor={juego.puntuacion ?? 'Sin datos'} />
               <Dato nombre="Clasificación" valor={textoClasificacion(juego.esrb)} />
               <Dato nombre="Multijugador" valor={juego.multiplayer ? 'Sí' : 'No'} />
               {juego.multiplayer && (
@@ -74,6 +76,7 @@ function DetalleJuego() {
           </div>
         </article>
       )}
+      {juego && <ResenasJuego key={juego.id} gameId={juego.id} />}
     </>
   )
 }

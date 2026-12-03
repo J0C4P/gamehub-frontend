@@ -5,6 +5,7 @@ import { pedirBuscarExterno, pedirImportarJuego } from '../api/external.js'
 import Campo from '../components/Campo.jsx'
 import Encabezado from '../components/Encabezado.jsx'
 import ErrorConReintento from '../components/ErrorConReintento.jsx'
+import SinImagen from '../components/SinImagen.jsx'
 import { usePeticion } from '../hooks/usePeticion.js'
 import { mensajeDeError } from '../utils/erroresServidor.js'
 import { textoClasificacion } from '../utils/juegos.js'
@@ -141,9 +142,7 @@ function ImportarJuegos() {
                   className="aspect-video w-full border-2 border-borde object-cover sm:w-36"
                 />
               ) : (
-                <div className="rotulo flex aspect-video w-full items-center justify-center border-2 border-borde bg-panel sm:w-36">
-                  Sin imagen
-                </div>
+                <SinImagen tamano="size-8" className="w-full border-2 border-borde sm:w-36" />
               )}
               <div className="flex min-w-48 flex-1 flex-col items-start gap-1">
                 <h2 className="subtitulo">{resultado.titulo}</h2>

@@ -6,12 +6,18 @@ Trabajo práctico final fullstack MERN.
 
 Backend: https://github.com/J0C4P/gamehub-backend
 
+Aplicación publicada: https://harmonious-bavarois-3f0a56.netlify.app/
+
+API publicada: https://gamehub-backend-nmn1.onrender.com/api/health (en el plan gratuito, la primera petición puede tardar cerca de un minuto).
+
 ## Funcionalidades
 
 - Registro e inicio de sesión con token JWT.
 - Selector y administración de perfiles: infantil, adolescente o adulto.
 - Catálogo con filtros y orden, guardados en la dirección de la página.
 - Detalle de cada juego.
+- Reseñas por perfil con puntuación, horas jugadas y comentario; el administrador puede borrarlas.
+- Filtro del catálogo por desarrollador.
 - Biblioteca por perfil con estados: quiero jugarlo, jugando y completado.
 - Contenido restringido según el tipo de perfil.
 - Panel de administración para crear, editar, borrar e importar juegos desde RAWG.
