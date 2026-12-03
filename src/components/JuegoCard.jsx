@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { textoClasificacion } from '../utils/juegos.js'
 import SinImagen from './SinImagen.jsx'
 
-function JuegoCard({ juego, volver }) {
+function JuegoCard({ juego, volver, accion }) {
   return (
     <article className="tarjeta relative flex h-full flex-col transition hover:-translate-y-0.5 hover:border-acento hover:shadow-dura-lg has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-acento">
       <p className="barra">{textoClasificacion(juego.esrb)}</p>
@@ -28,9 +28,12 @@ function JuegoCard({ juego, volver }) {
         </h2>
         <p className="rotulo">Año: {juego.anioSalida ?? 'desconocido'}</p>
         {juego.descripcion && <p className="line-clamp-2 text-sm text-suave">{juego.descripcion}</p>}
-        <span aria-hidden="true" className="boton boton-chico mt-auto justify-between">
-          Ver detalle <span>→</span>
-        </span>
+        <div className="mt-auto flex flex-wrap gap-2">
+          <span aria-hidden="true" className="boton boton-chico flex-1 justify-between">
+            Ver detalle <span>→</span>
+          </span>
+          {accion && <div className="relative z-10 flex flex-1">{accion}</div>}
+        </div>
       </div>
     </article>
   )

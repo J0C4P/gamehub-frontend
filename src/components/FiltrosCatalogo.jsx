@@ -21,14 +21,34 @@ const enRango = (minimo, maximo) => (valor) =>
   (Number(valor) >= minimo && Number(valor) <= maximo) ||
   `Entre ${minimo} y ${maximo}`
 
+function IconoOrden({ ascendente }) {
+  const anchos = ascendente ? [6, 11, 16] : [16, 11, 6]
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-5" fill="currentColor">
+      {anchos.map((ancho, i) => (
+        <rect key={ancho} y={2 + i * 5} width={ancho} height="2" />
+      ))}
+    </svg>
+  )
+}
+
 function FiltrosCatalogo({ valores, desarrolladores = [], alBuscar }) {
   const opciones = [...new Set([...desarrolladores, valores.desarrollador].filter(Boolean))]
   const [abiertos, setAbiertos] = useState(false)
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm({ defaultValues: { ...SIN_FILTROS, ...valores } })
+
+  const ascendente = valores.order !== 'desc'
+  const textoOrden = ascendente ? 'Orden ascendente' : 'Orden descendente'
+
+  function invertirOrden() {
+    setValue('order', ascendente ? 'desc' : 'asc')
+    handleSubmit(enviar)()
+  }
 
   function enviar(datos) {
     const elegidos = Object.entries(datos)
@@ -50,7 +70,7 @@ function FiltrosCatalogo({ valores, desarrolladores = [], alBuscar }) {
       <form
         onSubmit={handleSubmit(enviar)}
         noValidate
-        className={`grid-cols-2 gap-4 sm:grid lg:grid-cols-4 ${abiertos ? 'grid' : 'hidden'}`}
+        className={`grid-cols-2 gap-3 sm:grid lg:flex lg:flex-col ${abiertos ? 'grid' : 'hidden'}`}
       >
         <Campo etiqueta="Título" className="col-span-2">
           <input type="search" className="campo" {...register('q')} />
@@ -79,20 +99,36 @@ function FiltrosCatalogo({ valores, desarrolladores = [], alBuscar }) {
             ))}
           </select>
         </Campo>
-        <Campo etiqueta="Año desde" error={errors.anioMin}>
-          <input
-            type="number"
-            className="campo"
-            {...register('anioMin', { validate: enRango(ANIO_MINIMO, ANIO_MAXIMO) })}
-          />
+        <Campo etiqueta="Multijugador">
+          <select className="campo" {...register('multiplayer')}>
+            <option value="">Indistinto</option>
+            <option value="true">Sí</option>
+            <option value="false">No</option>
+          </select>
         </Campo>
-        <Campo etiqueta="Año hasta" error={errors.anioMax}>
-          <input
-            type="number"
-            className="campo"
-            {...register('anioMax', { validate: enRango(ANIO_MINIMO, ANIO_MAXIMO) })}
-          />
-        </Campo>
+        <div className="flex min-w-0 flex-col gap-1">
+          <span className="rotulo">Años</span>
+          <div className="flex items-center gap-1">
+            <input
+              type="number"
+              aria-label="Año desde"
+              placeholder="Desde"
+              className="campo px-2"
+              {...register('anioMin', { validate: enRango(ANIO_MINIMO, ANIO_MAXIMO) })}
+            />
+            <span aria-hidden="true" className="rotulo">–</span>
+            <input
+              type="number"
+              aria-label="Año hasta"
+              placeholder="Hasta"
+              className="campo px-2"
+              {...register('anioMax', { validate: enRango(ANIO_MINIMO, ANIO_MAXIMO) })}
+            />
+          </div>
+          {(errors.anioMin || errors.anioMax) && (
+            <p className="error">{(errors.anioMin ?? errors.anioMax).message}</p>
+          )}
+        </div>
         <Campo etiqueta="Puntuación mínima" error={errors.puntuacionMin}>
           <input
             type="number"
@@ -101,29 +137,28 @@ function FiltrosCatalogo({ valores, desarrolladores = [], alBuscar }) {
             {...register('puntuacionMin', { validate: enRango(0, 10) })}
           />
         </Campo>
-        <Campo etiqueta="Multijugador">
-          <select className="campo" {...register('multiplayer')}>
-            <option value="">Indistinto</option>
-            <option value="true">Sí</option>
-            <option value="false">No</option>
-          </select>
-        </Campo>
-        <Campo etiqueta="Ordenar por">
-          <select className="campo" {...register('sort')}>
-            {Object.entries(ORDENES).map(([valor, texto]) => (
-              <option key={valor} value={valor}>
-                {texto}
-              </option>
-            ))}
-          </select>
-        </Campo>
-        <Campo etiqueta="Dirección">
-          <select className="campo" {...register('order')}>
-            <option value="asc">Ascendente</option>
-            <option value="desc">Descendente</option>
-          </select>
-        </Campo>
-        <div className="col-span-2 flex flex-wrap items-end justify-end gap-3 lg:col-span-1">
+        <div className="col-span-2 flex items-end gap-2">
+          <Campo etiqueta="Ordenar por" className="flex-1">
+            <select className="campo" {...register('sort')}>
+              {Object.entries(ORDENES).map(([valor, texto]) => (
+                <option key={valor} value={valor}>
+                  {texto}
+                </option>
+              ))}
+            </select>
+          </Campo>
+          <input type="hidden" {...register('order')} />
+          <button
+            type="button"
+            onClick={invertirOrden}
+            title={textoOrden}
+            aria-label={textoOrden}
+            className="boton size-10 shrink-0 p-0"
+          >
+            <IconoOrden ascendente={ascendente} />
+          </button>
+        </div>
+        <div className="col-span-2 flex flex-wrap items-end justify-end gap-3">
           <button type="submit" className="boton boton-primario flex-1">
             Buscar
           </button>
