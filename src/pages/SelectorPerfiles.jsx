@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router'
 import AvatarPerfil from '../components/AvatarPerfil.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { usePerfiles } from '../hooks/usePerfiles.js'
-import { TIPOS_PERFIL } from '../utils/perfiles.js'
+import { MAX_PERFILES, TIPOS_PERFIL } from '../utils/perfiles.js'
 
 function SelectorPerfiles() {
   const { cerrarSesion } = useAuth()
@@ -41,6 +41,19 @@ function SelectorPerfiles() {
                 </button>
               </li>
             ))}
+            {perfiles.length < MAX_PERFILES && (
+              <li className="w-36">
+                <Link
+                  to="/perfiles/nuevo"
+                  className="tarjeta flex h-full min-h-44 w-full flex-col items-center justify-center gap-3 border-dashed p-4 text-center transition hover:-translate-y-0.5 hover:border-acento hover:shadow-dura-lg"
+                >
+                  <span aria-hidden="true" className="text-6xl leading-none font-bold text-titulo">
+                    +
+                  </span>
+                  <span className="rotulo">Nuevo perfil</span>
+                </Link>
+              </li>
+            )}
           </ul>
           <Link to="/perfiles/administrar" className="boton self-center">
             Administrar perfiles
