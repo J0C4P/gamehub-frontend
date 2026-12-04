@@ -6,7 +6,7 @@ Trabajo práctico final fullstack MERN.
 
 Backend: https://github.com/J0C4P/gamehub-backend
 
-Aplicación publicada: https://harmonious-bavarois-3f0a56.netlify.app/
+Aplicación publicada: https://gamehub-nodo.netlify.app/
 
 API publicada: https://gamehub-backend-nmn1.onrender.com/api/health (en el plan gratuito, la primera petición puede tardar cerca de un minuto).
 
